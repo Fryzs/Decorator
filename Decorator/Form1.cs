@@ -1,8 +1,10 @@
-namespace Decorator
+﻿namespace Decorator
 {
     public partial class Form1 : Form
     {
-        private IBurger? _burger = new BasicBurger("Burger", 0m);
+        private const string EmptyBurgerName = "Burger";
+
+        private IBurger _burger = new BasicBurger(EmptyBurgerName, 0m);
         public Form1()
         {
             InitializeComponent();
@@ -21,9 +23,11 @@ namespace Decorator
                 "Cost: " + _burger.GetCost().ToString("0.00");
         }
 
+        // Reset — повернення до порожнього бургера (раніше кнопка нічого не робила).
         private void button5_Click(object sender, EventArgs e)
         {
-
+            _burger = new BasicBurger(EmptyBurgerName, 0m);
+            UpdateInfo();
         }
 
         private void button1_Click(object sender, EventArgs e)
